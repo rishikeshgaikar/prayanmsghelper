@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>श्री स्वामी समर्थ - पारायण अध्याय संदेश</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Devanagari for crisp, senior-friendly Marathi text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom Devotional Marathi Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        bhakti: {
+                            cream: '#FFFBF2',
+                            sandal: '#FEF3C7',
+                            gold: '#FDE68A',
+                            saffron: '#EA580C',
+                            bhagwa: '#F97316',
+                            kumkum: '#9A3412',
+                            dark: '#7C2D12',
+                        },
+                        wa: {
+                            green: '#25D366',
+                            dark: '#16A34A',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bhakti-cream text-stone-800 font-sans antialiased min-h-screen flex flex-col selection:bg-orange-200 selection:text-bhakti-dark">
+
+    <!-- Top Devotional Header -->
+    <header class="bg-gradient-to-r from-bhakti-kumkum via-bhakti-saffron to-bhakti-bhagwa text-white shadow-md border-b-2 border-bhakti-gold sticky top-0 z-30">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-sm border border-bhakti-gold/50 flex items-center justify-center text-2xl shadow-inner shrink-0" aria-hidden="true">
+                🌹
+            </div>
+            <div class="min-w-0">
+                <h1 class="text-xl sm:text-2xl font-bold tracking-wide leading-snug drop-shadow-sm">
+                    🌹 श्री स्वामी समर्थ 🌹
+                </h1>
+                <p class="text-xs sm:text-sm text-amber-100 font-medium leading-snug mt-0.5">
+                    पारायण अध्याय संदेश
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 pt-5 pb-64 sm:pb-56 space-y-5">
+
+        <!-- 1. Customizable Message Template Card (संदेश नमुना) -->
+        <section class="bg-white rounded-2xl shadow-sm border-2 border-bhakti-gold overflow-hidden">
+            <div class="px-4 py-3.5 bg-amber-50/70 flex items-center justify-between gap-3 border-b border-bhakti-gold/60">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg" aria-hidden="true">📜</span>
+                    <h2 class="text-base sm:text-lg font-bold text-bhakti-kumkum">संदेश नमुना</h2>
+                </div>
+                <button id="toggleTemplateBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-orange-300 text-bhakti-saffron hover:bg-orange-50 active:scale-95 text-sm font-bold shadow-sm transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                    </svg>
+                    <span id="templateBtnText">संदेश बदला</span>
+                </button>
+            </div>
+
+            <!-- Current Template Read-Only Summary -->
+            <div id="templateSummary" class="px-4 py-3.5 bg-white">
+                <p id="currentTemplateDisplay" class="text-base text-stone-800 font-medium leading-relaxed whitespace-pre-line bg-bhakti-cream px-3.5 py-2.5 rounded-xl border border-amber-200/80"></p>
+            </div>
+
+            <!-- Expandable Template Editor -->
+            <div id="templateEditorBody" class="hidden px-4 py-4 bg-amber-50/40 space-y-4">
+                <!-- Quick Name Editor (स्वामी सेवेकरी नाव) -->
+                <div>
+                    <label for="sevakariNameInput" class="block text-sm font-bold text-bhakti-kumkum mb-1.5">
+                        स्वामी सेवेकरी नाव:
+                    </label>
+                    <input type="text" id="sevakariNameInput" placeholder="उदा. लीलावती गायकर" class="w-full rounded-xl border-2 border-amber-300 bg-white px-3.5 py-2.5 text-base font-medium text-stone-800 focus:border-bhakti-saffron focus:ring-2 focus:ring-orange-200 focus:outline-none transition-all">
+                </div>
+
+                <!-- Template Textarea -->
+                <div>
+                    <label for="templateInput" class="block text-sm font-bold text-stone-700 mb-1.5">
+                        संपूर्ण संदेश येथे बदला (अध्याय क्रमांकासाठी <code class="bg-white border border-amber-300 text-bhakti-saffron px-1.5 py-0.5 rounded font-mono text-xs">{number}</code> वापरा):
+                    </label>
+                    <textarea id="templateInput" rows="5" class="w-full rounded-xl border-2 border-amber-300 bg-white px-3.5 py-3 text-base text-stone-800 focus:border-bhakti-saffron focus:ring-2 focus:ring-orange-200 focus:outline-none transition-all leading-relaxed"></textarea>
+                </div>
+
+                <!-- Numeral Style Toggle (English vs Marathi Digits) -->
+                <div>
+                    <p class="text-sm font-bold text-stone-700 mb-2">संदेशातील अंकांची भाषा:</p>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button id="numStyleEnglish" type="button" class="px-3 py-2.5 rounded-xl text-sm sm:text-base font-bold border-2 transition-all">
+                            इंग्रजी अंक (33)
+                        </button>
+                        <button id="numStyleMarathi" type="button" class="px-3 py-2.5 rounded-xl text-sm sm:text-base font-bold border-2 transition-all">
+                            मराठी अंक (३३)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Save & Reset Actions -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <button id="resetTemplateBtn" type="button" class="px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-600 hover:text-bhakti-kumkum hover:bg-amber-100/70 transition-colors">
+                        मूळ संदेश
+                    </button>
+                    <button id="saveTemplateBtn" type="button" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-bhakti-saffron hover:bg-bhakti-kumkum active:scale-95 text-white font-bold text-base shadow-sm transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        <span>जतन करा</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Simple Mode Toggle (आधी संदेश पहा / थेट WhatsApp वर पाठवा) -->
+        <section aria-label="संदेश पाठवण्याची पद्धत" class="bg-white p-1.5 rounded-2xl border-2 border-bhakti-gold shadow-sm grid grid-cols-2 gap-1.5">
+            <button id="modePreviewBtn" type="button" class="py-3 px-2 sm:px-4 rounded-xl text-sm sm:text-base font-bold transition-all flex items-center justify-center gap-1.5 text-center leading-tight">
+                <span>👁️</span>
+                <span>आधी संदेश पहा</span>
+            </button>
+            <button id="modeDirectBtn" type="button" class="py-3 px-2 sm:px-4 rounded-xl text-sm sm:text-base font-bold transition-all flex items-center justify-center gap-1.5 text-center leading-tight">
+                <span>⚡</span>
+                <span>थेट WhatsApp वर पाठवा</span>
+            </button>
+        </section>
+
+        <!-- 3. Search Bar & Sent Status Controls -->
+        <section class="space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <!-- Search Input (Works with both English & Marathi digits) -->
+                <div class="relative flex-1">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                        <svg class="w-5 h-5 text-bhakti-saffron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <input type="text" id="searchInput" placeholder="अध्याय शोधा (उदा. 33 किंवा ३३)..." class="w-full pl-11 pr-10 py-3.5 bg-white border-2 border-bhakti-gold rounded-2xl text-base text-stone-800 placeholder-stone-400 shadow-sm focus:border-bhakti-saffron focus:ring-2 focus:ring-orange-200 focus:outline-none transition-all">
+                    <button id="clearSearchBtn" type="button" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-stone-400 hover:text-bhakti-kumkum" aria-label="शोध पुसा">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Legend & Clear Sent Marks Button -->
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                <div class="flex items-center gap-4 text-sm font-medium text-stone-600">
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-3.5 h-3.5 rounded-full bg-bhakti-saffron inline-block"></span> निवडलेला
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-4 h-4 rounded-full bg-emerald-600 text-white text-[10px] font-bold inline-flex items-center justify-center">✓</span> पाठवलेला
+                    </span>
+                </div>
+                <button id="clearSentBtn" type="button" class="hidden text-sm font-bold text-rose-700 hover:text-rose-900 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-1.5 rounded-xl transition-colors">
+                    खूण पुसा (<span id="sentCountBadge">०</span>)
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. 1 to 100 Adhyay Number Grid (अध्याय १ ते १००) -->
+        <section aria-label="अध्याय १ ते १०० यादी">
+            <div id="numberGrid" class="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2.5 sm:gap-3">
+                <!-- 1 to 100 buttons rendered via JS -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="emptyState" class="hidden text-center py-10 px-4 bg-white rounded-2xl border-2 border-bhakti-gold">
+                <p class="text-base text-stone-600 font-medium">हा अध्याय क्रमांक सापडला नाही. कृपया १ ते १०० मधील अंक टाका.</p>
+                <button id="resetSearchBtn" type="button" class="mt-3 px-4 py-2 rounded-xl bg-orange-100 text-bhakti-kumkum font-bold text-sm hover:bg-orange-200 transition-colors">
+                    सर्व अध्याय दाखवा
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- 5. Sticky Bottom Action Bar -->
+    <div id="actionBar" class="fixed bottom-0 inset-x-0 z-40 bg-white border-t-2 border-bhakti-saffron shadow-[0_-10px_35px_rgba(124,45,18,0.16)] transition-transform duration-300 translate-y-full">
+        <div class="max-w-4xl mx-auto px-4 py-3.5 space-y-3">
+            <!-- Top Row: Selected Adhyay Badge & Close -->
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span id="selectedBadge" class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-orange-100 text-bhakti-kumkum border border-orange-300">
+                        अध्याय क्र. १
+                    </span>
+                    <span class="text-xs sm:text-sm font-medium text-stone-500">संदेश तपासा किंवा बदला</span>
+                </div>
+                <button id="closeActionBarBtn" type="button" class="p-1.5 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors" aria-label="बंद करा">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Live Editable Marathi Message Preview -->
+            <textarea id="generatedMessage" rows="5" class="w-full rounded-xl border-2 border-amber-300 bg-bhakti-cream px-3.5 py-2.5 text-sm sm:text-base font-medium text-stone-900 focus:bg-white focus:border-bhakti-saffron focus:ring-2 focus:ring-orange-200 focus:outline-none transition-all resize-none leading-relaxed"></textarea>
+
+            <!-- Large Side-by-Side Action Buttons -->
+            <div class="grid grid-cols-2 gap-3">
+                <!-- Copy Button -->
+                <button id="copyBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl border-2 border-orange-300 bg-amber-50 hover:bg-orange-100 active:scale-[0.98] text-bhakti-kumkum font-bold text-base shadow-sm transition-all">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                    </svg>
+                    <span>कॉपी करा</span>
+                </button>
+
+                <!-- Share on WhatsApp Button -->
+                <button id="whatsappBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-wa-dark hover:bg-emerald-700 active:scale-[0.98] text-white font-bold text-base shadow-md shadow-emerald-600/25 transition-all">
+                    <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2.016 1.422-.531.078-1.219.109-1.969-.125-.453-.141-1.047-.344-1.797-.672-3.172-1.375-5.234-4.578-5.391-4.797-.156-.219-1.281-1.703-1.281-3.25s.813-2.313 1.094-2.625c.297-.313.641-.391.859-.391.219 0 .438.016.625.016.203 0 .469-.078.734.563.281.672.953 2.313 1.031 2.484.078.172.141.375.031.594-.109.219-.172.359-.328.547-.172.188-.344.422-.5.563-.172.156-.344.328-.141.672.203.344.891 1.469 1.906 2.375 1.313 1.172 2.422 1.531 2.766 1.703.344.172.547.141.75-.094.203-.234.875-1.016 1.109-1.359.234-.344.469-.297.781-.172.328.125 2.047.969 2.391 1.141.359.172.594.266.672.406.094.141.094.828-.156 1.531z"/>
+                    </svg>
+                    <span>WhatsApp वर पाठवा</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal for Clearing Sent Marks (No window.confirm) -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+        <div class="bg-white rounded-3xl border-2 border-bhakti-gold shadow-2xl max-w-sm w-full p-6 space-y-5">
+            <div class="text-center space-y-2">
+                <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-700 mx-auto flex items-center justify-center text-2xl">
+                    🗑️
+                </div>
+                <h3 id="confirmModalTitle" class="text-lg font-bold text-stone-900">
+                    पाठवलेल्या अध्यायांच्या खुणा पुसायच्या का?
+                </h3>
+                <p class="text-sm text-stone-600 leading-relaxed">
+                    यामुळे सर्व अध्यायांवरील हिरव्या खुणा (✓) निघून जातील.
+                </p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <button id="cancelClearBtn" type="button" class="py-3 px-4 rounded-xl border-2 border-stone-200 bg-white hover:bg-stone-50 text-stone-700 font-bold text-base transition-colors">
+                    रद्द करा
+                </button>
+                <button id="confirmClearBtn" type="button" class="py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-base shadow-sm transition-colors">
+                    हो, पुसा
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" role="status" aria-live="polite" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-200">
+        <div class="bg-bhakti-dark text-white text-sm sm:text-base font-bold px-5 py-3 rounded-full shadow-xl border border-bhakti-gold/60 flex items-center gap-2 whitespace-nowrap">
+            <svg class="w-5 h-5 text-amber-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span id="toastMessage">संदेश कॉपी झाला!</span>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        (function () {
+            'use strict';
+
+            // Constants & Fresh LocalStorage Keys (swami_parayan_v2)
+            const DEFAULT_NAME = "लीलावती गायकर";
+            const DEFAULT_TEMPLATE = `🌹 श्री स्वामी समर्थ🌹\nस्वामी सेवेकरी नाव :- ${DEFAULT_NAME}\nअध्याय नंबर :- {number}\nस्वामींनी सेवा पूर्ण करून घेतली.\n|| भिऊ नकोस मी तुझ्या पाठीशी आहे ||`;
+            const STORAGE_KEYS = {
+                TEMPLATE: 'swami_parayan_v2_template',
+                NUM_STYLE: 'swami_parayan_v2_num_style', // 'en' or 'mr'
+                MODE: 'swami_parayan_v2_mode',           // 'preview' or 'direct'
+                SENT: 'swami_parayan_v2_sent'            // JSON array of numbers
+            };
+
+            const MARATHI_DIGITS = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+
+            // Application State
+            let currentTemplate = DEFAULT_TEMPLATE;
+            let numeralStyle = 'en'; // 'en' (English, e.g. 33) default, or 'mr' (Marathi, e.g. ३३)
+            let sendMode = 'preview'; // 'preview' or 'direct'
+            let sentNumbers = [];
+            let selectedNumber = null;
+            let toastTimer = null;
+
+            // DOM Elements
+            const toggleTemplateBtn = document.getElementById('toggleTemplateBtn');
+            const templateBtnText = document.getElementById('templateBtnText');
+            const templateSummary = document.getElementById('templateSummary');
+            const currentTemplateDisplay = document.getElementById('currentTemplateDisplay');
+            const templateEditorBody = document.getElementById('templateEditorBody');
+            const sevakariNameInput = document.getElementById('sevakariNameInput');
+            const templateInput = document.getElementById('templateInput');
+            const numStyleMarathi = document.getElementById('numStyleMarathi');
+            const numStyleEnglish = document.getElementById('numStyleEnglish');
+            const resetTemplateBtn = document.getElementById('resetTemplateBtn');
+            const saveTemplateBtn = document.getElementById('saveTemplateBtn');
+            const modePreviewBtn = document.getElementById('modePreviewBtn');
+            const modeDirectBtn = document.getElementById('modeDirectBtn');
+            const searchInput = document.getElementById('searchInput');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            const clearSentBtn = document.getElementById('clearSentBtn');
+            const sentCountBadge = document.getElementById('sentCountBadge');
+            const numberGrid = document.getElementById('numberGrid');
+            const emptyState = document.getElementById('emptyState');
+            const resetSearchBtn = document.getElementById('resetSearchBtn');
+            const actionBar = document.getElementById('actionBar');
+            const selectedBadge = document.getElementById('selectedBadge');
+            const closeActionBarBtn = document.getElementById('closeActionBarBtn');
+            const generatedMessage = document.getElementById('generatedMessage');
+            const copyBtn = document.getElementById('copyBtn');
+            const whatsappBtn = document.getElementById('whatsappBtn');
+            const confirmModal = document.getElementById('confirmModal');
+            const cancelClearBtn = document.getElementById('cancelClearBtn');
+            const confirmClearBtn = document.getElementById('confirmClearBtn');
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+
+            /**
+             * Convert English digits (0-9) to Marathi Devanagari digits (०-९)
+             */
+            function toMarathiDigits(value) {
+                return String(value).replace(/\d/g, (d) => MARATHI_DIGITS[Number(d)]);
+            }
+
+            /**
+             * Convert Marathi Devanagari digits (०-९) to English digits (0-9)
+             */
+            function toEnglishDigits(value) {
+                return String(value).replace(/[०-९]/g, (d) => String(MARATHI_DIGITS.indexOf(d)));
+            }
+
+            /**
+             * Format Adhyay number based on user's selected numeral style
+             */
+            function formatAdhyayNumber(num) {
+                return numeralStyle === 'mr' ? toMarathiDigits(num) : String(num);
+            }
+
+            /**
+             * Build the final message by replacing {number} with the formatted chapter number
+             */
+            function buildMessage(num) {
+                const formatted = formatAdhyayNumber(num);
+                if (currentTemplate.includes('{number}')) {
+                    return currentTemplate.replace(/\{number\}/g, formatted);
+                }
+                return `${currentTemplate}\nअध्याय नंबर :- ${formatted}`;
+            }
+
+            /**
+             * Extract the Sevakari name from the template if present
+             */
+            function extractNameFromTemplate(tpl) {
+                const match = tpl.match(/स्वामी सेवेकरी नाव\s*:-\s*(.*)/);
+                return match ? match[1].trim() : DEFAULT_NAME;
+            }
+
+            /**
+             * Load saved settings and sent chapters from localStorage
+             */
+            function loadState() {
+                try {
+                    const savedTpl = localStorage.getItem(STORAGE_KEYS.TEMPLATE);
+                    if (savedTpl && savedTpl.trim() !== '') {
+                        currentTemplate = savedTpl;
+                    }
+
+                    const savedNumStyle = localStorage.getItem(STORAGE_KEYS.NUM_STYLE);
+                    if (savedNumStyle === 'mr' || savedNumStyle === 'en') {
+                        numeralStyle = savedNumStyle;
+                    }
+
+                    const savedMode = localStorage.getItem(STORAGE_KEYS.MODE);
+                    if (savedMode === 'preview' || savedMode === 'direct') {
+                        sendMode = savedMode;
+                    }
+
+                    const savedSent = localStorage.getItem(STORAGE_KEYS.SENT);
+                    if (savedSent) {
+                        const parsed = JSON.parse(savedSent);
+                        if (Array.isArray(parsed)) {
+                            sentNumbers = parsed;
+                        }
+                    }
+                } catch (err) {
+                    console.warn('LocalStorage read error:', err);
+                }
+
+                templateInput.value = currentTemplate;
+                sevakariNameInput.value = extractNameFromTemplate(currentTemplate);
+                updateTemplateDisplay();
+                updateNumeralStyleButtons();
+                updateModeButtons();
+                updateClearSentVisibility();
+            }
+
+            /**
+             * Persist template, numeral style, and send mode to localStorage
+             */
+            function saveSettings() {
+                try {
+                    localStorage.setItem(STORAGE_KEYS.TEMPLATE, currentTemplate);
+                    localStorage.setItem(STORAGE_KEYS.NUM_STYLE, numeralStyle);
+                    localStorage.setItem(STORAGE_KEYS.MODE, sendMode);
+                } catch (err) {
+                    console.warn('LocalStorage write error:', err);
+                }
+            }
+
+            /**
+             * Persist sent Adhyay numbers list to localStorage
+             */
+            function saveSentNumbers() {
+                try {
+                    localStorage.setItem(STORAGE_KEYS.SENT, JSON.stringify(sentNumbers));
+                } catch (err) {
+                    console.warn('LocalStorage write error:', err);
+                }
+            }
+
+            /**
+             * Update read-only template summary card
+             */
+            function updateTemplateDisplay() {
+                currentTemplateDisplay.textContent = currentTemplate;
+            }
+
+            /**
+             * Update visual state of English / Marathi numeral toggle buttons
+             */
+            function updateNumeralStyleButtons() {
+                const activeClasses = ['bg-bhakti-saffron', 'text-white', 'border-bhakti-saffron', 'shadow-sm'];
+                const inactiveClasses = ['bg-white', 'text-stone-700', 'border-amber-300', 'hover:bg-amber-50'];
+
+                if (numeralStyle === 'en') {
+                    numStyleEnglish.classList.add(...activeClasses);
+                    numStyleEnglish.classList.remove(...inactiveClasses);
+                    numStyleMarathi.classList.add(...inactiveClasses);
+                    numStyleMarathi.classList.remove(...activeClasses);
+                } else {
+                    numStyleMarathi.classList.add(...activeClasses);
+                    numStyleMarathi.classList.remove(...inactiveClasses);
+                    numStyleEnglish.classList.add(...inactiveClasses);
+                    numStyleEnglish.classList.remove(...activeClasses);
+                }
+            }
+
+            /**
+             * Update visual state of Preview / Direct Send mode toggle buttons
+             */
+            function updateModeButtons() {
+                const activeClasses = ['bg-bhakti-saffron', 'text-white', 'shadow-sm'];
+                const inactiveClasses = ['bg-transparent', 'text-stone-700', 'hover:bg-amber-50'];
+
+                if (sendMode === 'preview') {
+                    modePreviewBtn.classList.add(...activeClasses);
+                    modePreviewBtn.classList.remove(...inactiveClasses);
+                    modeDirectBtn.classList.add(...inactiveClasses);
+                    modeDirectBtn.classList.remove(...activeClasses);
+                } else {
+                    modeDirectBtn.classList.add(...activeClasses);
+                    modeDirectBtn.classList.remove(...inactiveClasses);
+                    modePreviewBtn.classList.add(...inactiveClasses);
+                    modePreviewBtn.classList.remove(...activeClasses);
+                }
+            }
+
+            /**
+             * Show or hide the "Clear Sent Marks" button with current count
+             */
+            function updateClearSentVisibility() {
+                if (sentNumbers.length > 0) {
+                    clearSentBtn.classList.remove('hidden');
+                    sentCountBadge.textContent = toMarathiDigits(sentNumbers.length);
+                } else {
+                    clearSentBtn.classList.add('hidden');
+                }
+            }
+
+            /**
+             * Show a brief toast notification at the top of the screen
+             */
+            function showToast(message) {
+                toastMessage.textContent = message;
+                toast.classList.remove('opacity-0', '-translate-y-2');
+                toast.classList.add('opacity-100', 'translate-y-0');
+
+                if (toastTimer) {
+                    clearTimeout(toastTimer);
+                }
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                    toast.classList.add('opacity-0', '-translate-y-2');
+                }, 2500);
+            }
+
+            /**
+             * Copy text to clipboard using execCommand for broad iframe/mobile compatibility
+             */
+            function copyToClipboard(text) {
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = text;
+                tempTextarea.setAttribute('readonly', '');
+                tempTextarea.style.position = 'fixed';
+                tempTextarea.style.left = '-9999px';
+                tempTextarea.style.top = '0';
+                document.body.appendChild(tempTextarea);
+                tempTextarea.focus();
+                tempTextarea.select();
+
+                let copied = false;
+                try {
+                    copied = document.execCommand('copy');
+                } catch (err) {
+                    console.warn('Copy failed:', err);
+                }
+                document.body.removeChild(tempTextarea);
+                return copied;
+            }
+
+            /**
+             * Mark a chapter number as sent and refresh UI
+             */
+            function markAsSent(num) {
+                if (!sentNumbers.includes(num)) {
+                    sentNumbers.push(num);
+                    saveSentNumbers();
+                    updateClearSentVisibility();
+                    renderGrid(searchInput.value);
+                }
+            }
+
+            /**
+             * Open WhatsApp with pre-filled message text
+             */
+            function openWhatsApp(text) {
+                const encoded = encodeURIComponent(text);
+                const url = `https://wa.me/?text=${encoded}`;
+                window.open(url, '_blank', 'noopener,noreferrer');
+            }
+
+            /**
+             * Show or hide the bottom sticky action bar
+             */
+            function showActionBar() {
+                actionBar.classList.remove('translate-y-full');
+                actionBar.classList.add('translate-y-0');
+            }
+
+            function hideActionBar() {
+                actionBar.classList.remove('translate-y-0');
+                actionBar.classList.add('translate-y-full');
+            }
+
+            /**
+             * Handle tapping on an Adhyay number from the 1-100 grid
+             */
+            function handleNumberSelect(num) {
+                selectedNumber = num;
+                const message = buildMessage(num);
+
+                selectedBadge.textContent = `अध्याय क्र. ${toMarathiDigits(num)}`;
+                generatedMessage.value = message;
+                renderGrid(searchInput.value);
+
+                if (sendMode === 'direct') {
+                    copyToClipboard(message);
+                    markAsSent(num);
+                    showToast(`अध्याय ${toMarathiDigits(num)} WhatsApp वर उघडत आहे...`);
+                    openWhatsApp(message);
+                } else {
+                    showActionBar();
+                }
+            }
+
+            /**
+             * Render the 1-100 Adhyay number buttons (filtered by optional search query)
+             */
+            function renderGrid(query = '') {
+                const normalizedQuery = toEnglishDigits(query.trim());
+                numberGrid.innerHTML = '';
+                let visibleCount = 0;
+
+                const fragment = document.createDocumentFragment();
+
+                for (let i = 1; i <= 100; i++) {
+                    if (normalizedQuery && !String(i).includes(normalizedQuery)) {
+                        continue;
+                    }
+
+                    visibleCount++;
+                    const isSelected = selectedNumber === i;
+                    const isSent = sentNumbers.includes(i);
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.setAttribute('aria-label', `अध्याय क्रमांक ${toMarathiDigits(i)}`);
+
+                    // Styling based on selection and sent state
+                    if (isSelected) {
+                        btn.className = 'relative flex flex-col items-center justify-center py-3 px-1 rounded-2xl bg-bhakti-saffron text-white border-2 border-bhakti-kumkum shadow-md scale-[1.03] transition-all active:scale-95';
+                    } else if (isSent) {
+                        btn.className = 'relative flex flex-col items-center justify-center py-3 px-1 rounded-2xl bg-emerald-50 text-emerald-900 border-2 border-emerald-300 hover:bg-emerald-100 shadow-xs transition-all active:scale-95';
+                    } else {
+                        btn.className = 'relative flex flex-col items-center justify-center py-3 px-1 rounded-2xl bg-white text-stone-800 border-2 border-bhakti-gold hover:border-bhakti-saffron hover:bg-amber-50 shadow-xs transition-all active:scale-95';
+                    }
+
+                    // Marathi Numeral (Primary)
+                    const marathiSpan = document.createElement('span');
+                    marathiSpan.className = 'text-xl sm:text-2xl font-extrabold leading-none';
+                    marathiSpan.textContent = toMarathiDigits(i);
+                    btn.appendChild(marathiSpan);
+
+                    // English Numeral (Secondary helper)
+                    const englishSpan = document.createElement('span');
+                    englishSpan.className = `text-[11px] font-semibold mt-1 leading-none ${isSelected ? 'text-amber-100' : 'text-stone-400'}`;
+                    englishSpan.textContent = String(i);
+                    btn.appendChild(englishSpan);
+
+                    // Green checkmark badge if already sent
+                    if (isSent) {
+                        const badge = document.createElement('span');
+                        badge.className = 'absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center shadow-sm border border-white';
+                        badge.textContent = '✓';
+                        btn.appendChild(badge);
+                    }
+
+                    btn.addEventListener('click', () => handleNumberSelect(i));
+                    fragment.appendChild(btn);
+                }
+
+                numberGrid.appendChild(fragment);
+
+                if (visibleCount === 0) {
+                    emptyState.classList.remove('hidden');
+                } else {
+                    emptyState.classList.add('hidden');
+                }
+            }
+
+            // --- Event Listeners ---
+
+            // Toggle Template Editor Panel
+            toggleTemplateBtn.addEventListener('click', () => {
+                const isHidden = templateEditorBody.classList.contains('hidden');
+                if (isHidden) {
+                    templateInput.value = currentTemplate;
+                    sevakariNameInput.value = extractNameFromTemplate(currentTemplate);
+                    templateEditorBody.classList.remove('hidden');
+                    templateSummary.classList.add('hidden');
+                    templateBtnText.textContent = 'बंद करा';
+                } else {
+                    templateEditorBody.classList.add('hidden');
+                    templateSummary.classList.remove('hidden');
+                    templateBtnText.textContent = 'संदेश बदला';
+                }
+            });
+
+            // Sync Quick Name Input with Template Textarea
+            sevakariNameInput.addEventListener('input', () => {
+                const newName = sevakariNameInput.value;
+                const tpl = templateInput.value;
+                if (/स्वामी सेवेकरी नाव\s*:-\s*.*/.test(tpl)) {
+                    templateInput.value = tpl.replace(/स्वामी सेवेकरी नाव\s*:-\s*.*/, `स्वामी सेवेकरी नाव :- ${newName}`);
+                }
+            });
+
+            // Numeral Style Toggle Buttons
+            numStyleEnglish.addEventListener('click', () => {
+                numeralStyle = 'en';
+                updateNumeralStyleButtons();
+                saveSettings();
+                if (selectedNumber !== null) {
+                    generatedMessage.value = buildMessage(selectedNumber);
+                }
+                showToast('इंग्रजी अंक (33) निवडले!');
+            });
+
+            numStyleMarathi.addEventListener('click', () => {
+                numeralStyle = 'mr';
+                updateNumeralStyleButtons();
+                saveSettings();
+                if (selectedNumber !== null) {
+                    generatedMessage.value = buildMessage(selectedNumber);
+                }
+                showToast('मराठी अंक (३३) निवडले!');
+            });
+
+            // Save Custom Template
+            saveTemplateBtn.addEventListener('click', () => {
+                const updated = templateInput.value.trim();
+                if (!updated) {
+                    showToast('कृपया संदेश रिकामा ठेवू नका!');
+                    return;
+                }
+                currentTemplate = updated;
+                saveSettings();
+                updateTemplateDisplay();
+                if (selectedNumber !== null) {
+                    generatedMessage.value = buildMessage(selectedNumber);
+                }
+                templateEditorBody.classList.add('hidden');
+                templateSummary.classList.remove('hidden');
+                templateBtnText.textContent = 'संदेश बदला';
+                showToast('संदेश जतन झाला!');
+            });
+
+            // Reset Template to Default
+            resetTemplateBtn.addEventListener('click', () => {
+                currentTemplate = DEFAULT_TEMPLATE;
+                numeralStyle = 'en';
+                templateInput.value = DEFAULT_TEMPLATE;
+                sevakariNameInput.value = DEFAULT_NAME;
+                saveSettings();
+                updateTemplateDisplay();
+                updateNumeralStyleButtons();
+                if (selectedNumber !== null) {
+                    generatedMessage.value = buildMessage(selectedNumber);
+                }
+                showToast('मूळ संदेश परत आला!');
+            });
+
+            // Mode Toggle Buttons
+            modePreviewBtn.addEventListener('click', () => {
+                sendMode = 'preview';
+                updateModeButtons();
+                saveSettings();
+                showToast('आधी संदेश पहा मोड चालू!');
+            });
+
+            modeDirectBtn.addEventListener('click', () => {
+                sendMode = 'direct';
+                updateModeButtons();
+                saveSettings();
+                hideActionBar();
+                showToast('थेट WhatsApp वर पाठवा मोड चालू!');
+            });
+
+            // Search Input & Clear Buttons
+            searchInput.addEventListener('input', () => {
+                const val = searchInput.value;
+                if (val.trim().length > 0) {
+                    clearSearchBtn.classList.remove('hidden');
+                } else {
+                    clearSearchBtn.classList.add('hidden');
+                }
+                renderGrid(val);
+            });
+
+            function resetSearch() {
+                searchInput.value = '';
+                clearSearchBtn.classList.add('hidden');
+                renderGrid('');
+                searchInput.focus();
+            }
+
+            clearSearchBtn.addEventListener('click', resetSearch);
+            resetSearchBtn.addEventListener('click', resetSearch);
+
+            // Sticky Action Bar Buttons
+            closeActionBarBtn.addEventListener('click', () => {
+                hideActionBar();
+            });
+
+            copyBtn.addEventListener('click', () => {
+                const msg = generatedMessage.value.trim();
+                if (!msg) return;
+                const ok = copyToClipboard(msg);
+                if (ok) {
+                    if (selectedNumber !== null) {
+                        markAsSent(selectedNumber);
+                    }
+                    showToast('संदेश कॉपी झाला!');
+                } else {
+                    showToast('कॉपी करताना अडचण आली.');
+                }
+            });
+
+            whatsappBtn.addEventListener('click', () => {
+                const msg = generatedMessage.value.trim();
+                if (!msg) return;
+                copyToClipboard(msg);
+                if (selectedNumber !== null) {
+                    markAsSent(selectedNumber);
+                }
+                showToast('WhatsApp उघडत आहे...');
+                openWhatsApp(msg);
+            });
+
+            // Clear Sent Marks Modal Controls
+            clearSentBtn.addEventListener('click', () => {
+                confirmModal.classList.remove('hidden');
+            });
+
+            cancelClearBtn.addEventListener('click', () => {
+                confirmModal.classList.add('hidden');
+            });
+
+            confirmClearBtn.addEventListener('click', () => {
+                sentNumbers = [];
+                saveSentNumbers();
+                updateClearSentVisibility();
+                renderGrid(searchInput.value);
+                confirmModal.classList.add('hidden');
+                showToast('सर्व खुणा पुसल्या गेल्या!');
+            });
+
+            confirmModal.addEventListener('click', (e) => {
+                if (e.target === confirmModal) {
+                    confirmModal.classList.add('hidden');
+                }
+            });
+
+            // Keyboard Escape support
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (!confirmModal.classList.contains('hidden')) {
+                        confirmModal.classList.add('hidden');
+                    } else {
+                        hideActionBar();
+                    }
+                }
+            });
+
+            // Initialize App
+            loadState();
+            renderGrid();
+        })();
+    </script>
+</body>
+</html>
